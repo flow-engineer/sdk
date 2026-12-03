@@ -46,6 +46,7 @@ import type {
   Template,
   TemplateCreateRequest,
   TemplateMessage,
+  TemplateUpdateRequest,
   TestConversationRequest,
   TestTranscriptParams,
   TranscriptEntry,
@@ -389,6 +390,15 @@ export class Templates {
 
   retrieve(templateId: string, options?: RequestOptions): Promise<Template> {
     return this.http.request({ method: "GET", path: `/v0/templates/${enc(templateId)}`, options });
+  }
+
+  /**
+   * Edits a template (its `components`, and its category before approval) and sends it to
+   * WhatsApp's review again. Only approved, rejected or paused templates; WhatsApp takes an
+   * approved template's edit at most once a day and 10 times in 30 days.
+   */
+  update(templateId: string, params: TemplateUpdateRequest, options?: RequestOptions): Promise<Template> {
+    return this.http.request({ method: "PATCH", path: `/v0/templates/${enc(templateId)}`, body: params, options });
   }
 
   delete(templateId: string, options?: RequestOptions): Promise<Deleted> {

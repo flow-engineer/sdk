@@ -157,6 +157,7 @@ export type Template = S["Template"];
 export type TemplateStatus = S["TemplateStatus"];
 export type TemplateRejection = S["TemplateRejection"];
 export type TemplateCreateRequest = S["TemplateCreateRequest"];
+export type TemplateUpdateRequest = S["TemplateUpdateRequest"];
 export type WebhookEndpoint = S["WebhookEndpoint"];
 export type WebhookEndpointCreateRequest = S["WebhookEndpointCreateRequest"];
 export type WebhookEndpointUpdateRequest = S["WebhookEndpointUpdateRequest"];

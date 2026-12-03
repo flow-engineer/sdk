@@ -1316,7 +1316,28 @@ export interface paths {
         delete: operations["deleteTemplate"];
         options?: never;
         head?: never;
-        patch?: never;
+        /**
+         * Edit a template
+         * @description Changes a template's parts (`components`), and its category while WhatsApp has
+         *     not approved it, and sends it to WhatsApp's review again. The template keeps
+         *     its ID, name and language; to change the name or language, create a new
+         *     template. `components` replaces all the parts, under the same rules as
+         *     `POST /v0/templates` (give samples for the placeholders again).
+         *
+         *     Only an `approved`, `rejected` or `paused` template can be edited (another
+         *     status gets `400 invalid_request`, `param` `template_id`). WhatsApp takes an
+         *     edit of an approved template at most once in 24 hours and 10 times in 30
+         *     days (more gets `502 channel_error`); rejected and paused templates can be
+         *     edited any number of times. An approved template's category cannot change
+         *     (`400 invalid_request`, `param` `category`): create a new template instead.
+         *
+         *     WhatsApp reviews the edit, so the answer's `status` is what WhatsApp reports
+         *     right after it (usually `pending`), and `template.status_changed` follows
+         *     when WhatsApp decides. A template on your simulated sender (test keys) is
+         *     changed at once and stays `approved`. Templates of a shared sandbox sender
+         *     are Flow's (`403 permission`).
+         */
+        patch: operations["updateTemplate"];
         trace?: never;
     };
     "/v0/line_pools": {
@@ -2133,9 +2154,10 @@ export interface components {
         };
         /**
          * @description How a pool places a contact who belongs to no line yet. `balanced`: the line
-         *     with the most room today (its daily new-contact limit, warm-up included, less
-         *     the people it messaged in the last 24 hours and the contacts placed on it and not
-         *     yet written to). `round_robin`: the lines in turn. `weighted`: the line with the
+         *     with the largest share of today's room left (its room: its daily new-contact
+         *     limit, warm-up included, less the people it messaged in the last 24 hours and the
+         *     contacts placed on it and not yet written to; its share: room over that limit),
+         *     so a line in warm-up uses its allowance beside older lines. `round_robin`: the lines in turn. `weighted`: the line with the
          *     fewest contacts placed in the last 24 hours for its `weight`. `manual`: only by
          *     `POST /v0/line_pools/{line_pool_id}/placements` with `sender`; a send to a contact
          *     with no line answers `400 invalid_request` with `param` `sender`. Lines `draining`
@@ -5049,6 +5071,15 @@ export interface components {
             /** @description The template's parts. A body is required. */
             components: components["schemas"]["TemplateComponent"][];
         };
+        /**
+         * @description What to change in a template. Give `components`, `category`, or both; what you
+         *     leave out is kept.
+         */
+        TemplateUpdateRequest: {
+            category?: components["schemas"]["TemplateCategory"];
+            /** @description All of the template's parts, replacing the ones it has. A body is required. */
+            components?: components["schemas"]["TemplateComponent"][];
+        };
         /** @description A page of templates. */
         TemplateList: {
             data: components["schemas"]["Template"][];
@@ -7043,6 +7074,44 @@ export interface operations {
                 };
             };
             404: components["responses"]["NotFound"];
+            429: components["responses"]["RateLimited"];
+            502: components["responses"]["ChannelError"];
+            default: components["responses"]["Error"];
+        };
+    };
+    updateTemplate: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The API version to use, as a date. Without it, the version pinned to your app when it was created is used. */
+                "Flow-Version"?: components["parameters"]["FlowVersion"];
+            };
+            path: {
+                /** @description The template's ID. */
+                template_id: components["parameters"]["TemplateId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TemplateUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description The template was changed and sent to review. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Template"];
+                };
+            };
+            400: components["responses"]["InvalidRequest"];
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["PermissionDenied"];
+            404: components["responses"]["NotFound"];
+            413: components["responses"]["PayloadTooLarge"];
             429: components["responses"]["RateLimited"];
             502: components["responses"]["ChannelError"];
             default: components["responses"]["Error"];
