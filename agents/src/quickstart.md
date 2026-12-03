@@ -1261,6 +1261,12 @@ curl -s https://api.flow.engineer/v0/senders \
 - **24-hour window**: free-form content only within 24 hours of the contact's last
   message; outside it, and to write first, only an approved `template` (else `409
   outside_window`).
+- **Templates on your own number**: `POST /v0/templates` submits one for WhatsApp's
+  review. To change one, `PATCH /v0/templates/{template_id}` with all its new
+  `components` (and `category` before approval): it keeps its ID, name and language and
+  goes to review again (`template.status_changed` follows). Only approved, rejected or
+  paused templates; WhatsApp takes an approved one's edit at most once in 24 hours and
+  10 times in 30 days, and never changes its category: create a new template instead.
 - **Typing** only within 24 hours of the contact's last message, and only after they
   wrote at least once.
 - **Text** up to {{text_caps.whatsapp}} characters; `link_preview` turns the link

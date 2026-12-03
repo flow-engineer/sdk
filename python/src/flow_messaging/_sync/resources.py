@@ -486,6 +486,14 @@ class Templates:
     def retrieve(self, template_id: str) -> Template:
         return parse(Template, self._http.request("GET", _path("/v0/templates", template_id)))
 
+    def update(self, template_id: str, params: Mapping[str, Any] | Any) -> Template:
+        """Edits a template (a ``TemplateUpdateRequest`` or a dict: ``components``, and
+        ``category`` before approval) and sends it to WhatsApp's review again. Only
+        approved, rejected or paused templates; WhatsApp takes an approved template's
+        edit at most once a day and 10 times in 30 days."""
+        res = self._http.request("PATCH", _path("/v0/templates", template_id), json=_base.jsonable(params))
+        return parse(Template, res)
+
     def delete(self, template_id: str) -> Deleted:
         return parse(Deleted, self._http.request("DELETE", _path("/v0/templates", template_id)))
 

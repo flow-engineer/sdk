@@ -1974,9 +1974,10 @@ class LinePool(BaseModel):
     assign: Literal["balanced", "round_robin", "weighted", "manual"]
     """
     How a pool places a contact who belongs to no line yet. `balanced`: the line
-    with the most room today (its daily new-contact limit, warm-up included, less
-    the people it messaged in the last 24 hours and the contacts placed on it and not
-    yet written to). `round_robin`: the lines in turn. `weighted`: the line with the
+    with the largest share of today's room left (its room: its daily new-contact
+    limit, warm-up included, less the people it messaged in the last 24 hours and the
+    contacts placed on it and not yet written to; its share: room over that limit),
+    so a line in warm-up uses its allowance beside older lines. `round_robin`: the lines in turn. `weighted`: the line with the
     fewest contacts placed in the last 24 hours for its `weight`. `manual`: only by
     `POST /v0/line_pools/{line_pool_id}/placements` with `sender`; a send to a contact
     with no line answers `400 invalid_request` with `param` `sender`. Lines `draining`
@@ -2016,9 +2017,10 @@ class LinePoolCreateRequest(BaseModel):
     assign: Literal["balanced", "round_robin", "weighted", "manual"] | None = None
     """
     How a pool places a contact who belongs to no line yet. `balanced`: the line
-    with the most room today (its daily new-contact limit, warm-up included, less
-    the people it messaged in the last 24 hours and the contacts placed on it and not
-    yet written to). `round_robin`: the lines in turn. `weighted`: the line with the
+    with the largest share of today's room left (its room: its daily new-contact
+    limit, warm-up included, less the people it messaged in the last 24 hours and the
+    contacts placed on it and not yet written to; its share: room over that limit),
+    so a line in warm-up uses its allowance beside older lines. `round_robin`: the lines in turn. `weighted`: the line with the
     fewest contacts placed in the last 24 hours for its `weight`. `manual`: only by
     `POST /v0/line_pools/{line_pool_id}/placements` with `sender`; a send to a contact
     with no line answers `400 invalid_request` with `param` `sender`. Lines `draining`
@@ -2149,9 +2151,10 @@ class LinePoolUpdateRequest(BaseModel):
     assign: Literal["balanced", "round_robin", "weighted", "manual"] | None = None
     """
     How a pool places a contact who belongs to no line yet. `balanced`: the line
-    with the most room today (its daily new-contact limit, warm-up included, less
-    the people it messaged in the last 24 hours and the contacts placed on it and not
-    yet written to). `round_robin`: the lines in turn. `weighted`: the line with the
+    with the largest share of today's room left (its room: its daily new-contact
+    limit, warm-up included, less the people it messaged in the last 24 hours and the
+    contacts placed on it and not yet written to; its share: room over that limit),
+    so a line in warm-up uses its allowance beside older lines. `round_robin`: the lines in turn. `weighted`: the line with the
     fewest contacts placed in the last 24 hours for its `weight`. `manual`: only by
     `POST /v0/line_pools/{line_pool_id}/placements` with `sender`; a send to a contact
     with no line answers `400 invalid_request` with `param` `sender`. Lines `draining`
@@ -4748,6 +4751,26 @@ class TemplateSyncState(BaseModel):
     error_at: datetime | None
     """
     When that read failed; null with no error.
+    """
+
+
+class TemplateUpdateRequest(BaseModel):
+    """
+    What to change in a template. Give `components`, `category`, or both; what you
+    leave out is kept.
+
+    """
+
+    model_config = ConfigDict(
+        extra="allow",
+    )
+    category: Literal["marketing", "utility", "authentication"] | None = None
+    """
+    Meta's category for the template, which sets its price.
+    """
+    components: list[TemplateComponent] | None = None
+    """
+    All of the template's parts, replacing the ones it has. A body is required.
     """
 
 
