@@ -21,8 +21,11 @@ info:
     dedicated lines with the Outbound add-on (`Sender.imessage.can_initiate`),
     bought in the same place. WhatsApp: connect a number in your business's own
     WhatsApp Business Account yourself (`POST /v0/senders`, live key), and the
-    WhatsApp-only parts (templates, the 24-hour window) apply on it; the shared
-    WhatsApp sandbox is not open yet.
+    WhatsApp-only parts (templates, the 24-hour window) apply on it. The shared
+    WhatsApp sandbox is open on Flow's number: a person joins an app by sending
+    its `join_code` to the number (the sender's `address.link` fills it in).
+    On the sandbox, replies go within 24 hours of the person's last message, and
+    apps make no templates of their own.
 
     This API is in **beta**: the shape may still change before it is declared stable.
     Changes are released as new dated versions (see Versioning).
@@ -81,8 +84,8 @@ info:
     once, and the sandbox senders with the links and join message a person uses to
     join it. Save the key (for example as `FLOW_MESSAGING_KEY`) and the
     `claim_token`. This key needs no account and has a **sandbox allowance**: 1
-    contact and 50 messages sent in total on the Telegram sandbox (and WhatsApp's
-    when it opens), and it **expires after 7 days**. Only messages your agent sends count; inbound
+    contact and 50 messages sent in total on the Telegram and WhatsApp sandboxes,
+    and it **expires after 7 days**. Only messages your agent sends count; inbound
     messages are free. iMessage is not part of the allowance.
 
     To keep the app, a person signs in with a Flow account (flow.engineer)
@@ -96,8 +99,8 @@ info:
     (`allowance`). When it runs out, sends answer `403 permission` with
     `channel_code` `sandbox_allowance_used`. The apps of your own account get the
     free trial instead, started at your first sign-in: 25 people per channel,
-    across all the account's apps, on Flow's shared Telegram bot and iMessage
-    line (and on WhatsApp's shared sender when it opens); their `allowance` is
+    across all the account's apps, on Flow's shared Telegram bot, WhatsApp
+    sandbox number and iMessage line; their `allowance` is
     absent.
 
     ## Versioning
@@ -3336,7 +3339,7 @@ paths:
 
         The key and the `claim_token` are shown **once**: save both. The app has a
         sandbox allowance of 1 contact and 50 messages sent in total on the
-        Telegram sandbox, and WhatsApp's when it opens (inbound messages are free;
+        Telegram and WhatsApp sandboxes (inbound messages are free;
         iMessage is not included), and its keys **expire after 7 days**. After expiry the keys
         stop working and the contact is removed from the sandbox; a person can
         still claim the app.
@@ -4950,7 +4953,7 @@ components:
           enum: [app, person]
         channels:
           type: array
-          description: The sandbox channels the allowance covers whose shared sandbox is open now (Telegram today; WhatsApp when its sandbox opens). Shared senders of other channels (iMessage) are not part of it and refuse its sends.
+          description: The sandbox channels the allowance covers whose shared sandbox is open now (Telegram and WhatsApp; a sandbox Flow has paused is left out until it reopens). Shared senders of other channels (iMessage) are not part of it and refuse its sends.
           items:
             $ref: "#/components/schemas/Channel"
         contacts:

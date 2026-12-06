@@ -1729,7 +1729,7 @@ export interface paths {
          *
          *     The key and the `claim_token` are shown **once**: save both. The app has a
          *     sandbox allowance of 1 contact and 50 messages sent in total on the
-         *     Telegram sandbox, and WhatsApp's when it opens (inbound messages are free;
+         *     Telegram and WhatsApp sandboxes (inbound messages are free;
          *     iMessage is not included), and its keys **expire after 7 days**. After expiry the keys
          *     stop working and the contact is removed from the sandbox; a person can
          *     still claim the app.
@@ -2702,7 +2702,7 @@ export interface components {
              * @enum {string}
              */
             scope: "app" | "person";
-            /** @description The sandbox channels the allowance covers whose shared sandbox is open now (Telegram today; WhatsApp when its sandbox opens). Shared senders of other channels (iMessage) are not part of it and refuse its sends. */
+            /** @description The sandbox channels the allowance covers whose shared sandbox is open now (Telegram and WhatsApp; a sandbox Flow has paused is left out until it reopens). Shared senders of other channels (iMessage) are not part of it and refuse its sends. */
             channels: components["schemas"]["Channel"][];
             contacts: components["schemas"]["AllowanceCount"];
             /** @description How many messages may be sent to each contact (50 anonymous, so 50 in total; 100 signed in). */

@@ -38,7 +38,7 @@ keys: switch to Live, then New key) and connect their own Telegram bot or their 
 (`POST /v0/senders` with `channel` `whatsapp`; the Flow team can still help). {{> dedicated-imessage}}
 US SMS numbers (pilot) are registered and connected by Flow
 ({{team_contacts|or}}; send your app ID and the number's details, never secrets or tokens).
-If the user asks for WhatsApp, tell them they can connect their own WhatsApp number with a live key, and build and test on simulated WhatsApp conversations or Telegram meanwhile: the code does not change per channel. Details:
+If the user asks for WhatsApp, tell them they can connect their own WhatsApp number with a live key, and build and test on the shared WhatsApp sandbox, simulated WhatsApp conversations or Telegram meanwhile: the code does not change per channel. Details:
 [CLI and MCP](reference/cli-mcp.md).
 
 ## An agent in 10 lines
