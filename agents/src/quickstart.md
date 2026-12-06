@@ -37,7 +37,7 @@ flow_team: [{{team_contacts|comma}}]   # US SMS numbers, help with WhatsApp, sup
 auth_header: "Authorization: Bearer $FLOW_MESSAGING_KEY"
 env_vars: {api_key: FLOW_MESSAGING_KEY, claim_token: FLOW_CLAIM_TOKEN, webhook_secret: FLOW_MESSAGING_WEBHOOK_SECRET}
 key_prefixes:
-  fk_test_: test mode; the shared sandbox senders (Telegram bot; Flow's shared iMessage line once a sign-in has started the account's free trial), only contacts who joined your app
+  fk_test_: test mode; the shared sandbox senders (Telegram bot, WhatsApp number; Flow's shared iMessage line once a sign-in has started the account's free trial), only contacts who joined your app
   fk_live_: live mode; your dedicated senders: your own Telegram bot or WhatsApp number (self-serve, live key from the dashboard), a dedicated iMessage line (the Dedicated plan, bought in the dashboard)
 sandbox_join: open the sandbox sender's address.link (https://t.me/<bot>?start=<code>) and tap Start,
               or send its join_code text as is ("Join Sandbox app (ref wild-otter-04508705)");
@@ -155,10 +155,9 @@ one, writes both to `.env`, and prints the sandbox link and join message).
 | Messages | {{allowance.anonymous.messages_per_contact}} in total | {{allowance.signed_in.messages_per_contact}} per contact |
 | Key expires | after {{allowance.anonymous.key_ttl_days}} days | never |
 
-Apps of your own Flow account (made in the dashboard or by `{{trial.cli_setup}}`) get the free trial instead, started at your first sign-in: {{trial.people_per_channel}} people per channel, across all the account's apps, on Flow's shared Telegram bot and iMessage line (and on WhatsApp's shared sender when it opens), and `GET /v0/app` shows no `allowance`.
+Apps of your own Flow account (made in the dashboard or by `{{trial.cli_setup}}`) get the free trial instead, started at your first sign-in: {{trial.people_per_channel}} people per channel, across all the account's apps, on Flow's shared Telegram bot, WhatsApp sandbox number and iMessage line, and `GET /v0/app` shows no `allowance`.
 
-The allowance covers the Telegram sandbox (and WhatsApp's when it opens; it is not
-live yet), not iMessage. Only messages your agent sends count; inbound messages are
+The allowance covers the Telegram and WhatsApp sandboxes, not iMessage. Only messages your agent sends count; inbound messages are
 free. `GET /v0/app` returns `allowance`: `tier`, `channels`, `contacts` (`limit`,
 `used`), `messages_per_contact`, `messages` (`limit`, `used`, `remaining`),
 `expires_at`, `upgrade`. When the key expires it stops working (`401 authentication`,
@@ -1214,7 +1213,8 @@ iMessage lines have stricter limits of their own.
   still help ({{team_contacts|or}}), and a number the
   team connected for you is updated by the team (`403 permission`, `channel_code`
   `whatsapp_number_managed`). Add a payment method in WhatsApp Manager: Meta bills its
-  fees to the business directly. The shared WhatsApp sandbox is not open yet.
+  fees to the business directly. To try WhatsApp first, use Flow's shared WhatsApp
+  sandbox number with a test key: a person joins by sending it your app's `join_code`.
 - **On Flow's shared WhatsApp sandbox number** you make no templates. Inside 24 hours
   of the person's last message, reply as usual. After that, send Flow's one template:
   find it with `GET /v0/templates?sender=<the sandbox sender>` (test key), then
