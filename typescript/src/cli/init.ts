@@ -195,6 +195,13 @@ export async function init(o: InitOptions): Promise<void> {
       print("  (an agent that cannot wait: add --no-wait, then run it again once the person has approved)");
     }
   }
-  print("\nThen watch events arrive:  npx @flow-engineer/messaging listen");
-  print("Or send a test message:    npx @flow-engineer/messaging send \"Hello from Flow\"");
+  print("\nTo just watch events arrive:  npx @flow-engineer/messaging listen");
+  print("");
+  print(`Next: ${INIT_NEXT}`);
 }
+
+/** init's last line: what a coding agent does after it (the prompts say "do what its next line says"). */
+export const INIT_NEXT =
+  "connect your code (it answers message.received events): https://flow.engineer/docs/unified-messaging-api/coding-agents, " +
+  "then test it with a simulated contact (no phone): https://flow.engineer/docs/unified-messaging-api/concepts/test-and-live-mode#simulated-contacts-test-without-a-phone, " +
+  "then text the link above from a phone while your code runs.";
