@@ -3403,7 +3403,7 @@ class SandboxAllowance(BaseModel):
     """
     channels: list[Literal["telegram", "whatsapp", "imessage", "sms"]]
     """
-    The sandbox channels the allowance covers whose shared sandbox is open now (Telegram today; WhatsApp when its sandbox opens). Shared senders of other channels (iMessage) are not part of it and refuse its sends.
+    The sandbox channels the allowance covers whose shared sandbox is open now (Telegram and WhatsApp; a sandbox Flow has paused is left out until it reopens). Shared senders of other channels (iMessage) are not part of it and refuse its sends.
     """
     contacts: AllowanceCount
     messages_per_contact: int

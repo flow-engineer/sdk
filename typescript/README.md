@@ -83,13 +83,13 @@ const sandbox = await flow.sandbox.createKey({ name: "Support agent" });
 |---|---|---|
 | Contacts | 1 | 3 |
 | Messages | 50 in total | 100 per contact |
-| Channels | Telegram sandbox (WhatsApp when its sandbox opens) | the same |
+| Channels | Telegram and WhatsApp sandboxes | the same |
 | Key expiry | 7 days | none |
 
 Only messages your agent sends count; inbound is free. iMessage is not part of either.
 Your own account's apps get the free trial instead, from your first sign-in: 25 people
-per channel, across all the account's apps, on Flow's shared Telegram bot and iMessage
-line (and on WhatsApp's shared sender when it opens), and no `allowance`.
+per channel, across all the account's apps, on Flow's shared Telegram bot, WhatsApp
+sandbox number and iMessage line, and no `allowance`.
 
 **Sign in to keep the app.** `npx @flow-engineer/messaging login` reads
 `FLOW_CLAIM_TOKEN`, prints a link and a short code, opens the browser and waits; once
