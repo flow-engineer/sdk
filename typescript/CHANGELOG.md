@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.4
+
+- `init` ends with a `Next:` line: connect your code (it answers `message.received`
+  events), test it with a simulated contact, then text the link it printed from a phone.
+  `listen` is still named, as a way to watch events arrive.
+- Agent docs: abuse throttles on dedicated senders are off today; the quickstart and the
+  common tasks no longer give their old thresholds.
+
 ## 0.4.3
 
 - iMessage: `imessage.media_group` on a basic message sends 2 to 10 images and videos

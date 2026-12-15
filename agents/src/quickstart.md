@@ -1078,17 +1078,8 @@ Defaults for dedicated senders (your own bot, line or number). A sender's `limit
 Faster than the pace: `429 rate_limited` with `Retry-After`. Past the budget: `429
 new_contact_limit` with `retry_after`; queue the start, do not loop.
 
-Any of these signals throttles a dedicated sender for {{sending.abuse.throttle_hours}} hours (`sender.status_changed`,
-`status` `throttled`): starts answer `429 sender_throttled` with `retry_after`, replies
-into existing conversations still go, and it recovers by itself. The start that trips a
-signal still goes.
-
-- The same first message (text or caption, ignoring case and spacing) to {{sending.abuse.same_text_contacts}} new
-  contacts within {{sending.abuse.same_text_window_minutes}} minutes. Templates and media without a caption do not
-  count: personalise first messages.
-- Of the starts from the last {{sending.abuse.unanswered_window_hours}} hours that are more than {{sending.abuse.unanswered_grace_hours}} hours old, at
-  least {{sending.abuse.unanswered_min_starts}}, with {{sending.abuse.unanswered_percent}}% or more never answered.
-- {{sending.abuse.blocks}} contacts blocking the sender within {{sending.abuse.blocks_window_hours}} hours.
+Abuse throttles on dedicated senders are off today, so `429 sender_throttled` does not come
+now. Personalise first messages anyway: the same text to many new contacts reads as spam.
 
 iMessage lines have stricter limits of their own.
 
