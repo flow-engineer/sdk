@@ -33,7 +33,7 @@ Connect its token with a live key (`POST /v0/senders`). Flow sets the bot's webh
 - There is no bulk endpoint: one `POST /v0/messages` per person, each with its own `Idempotency-Key` (for example `campaign-7-ct_...`), from a queue of your own.
 - Telegram: a bot can message only people who started it, so a broadcast goes to people who wrote to your bot. Each bot sends about {{sending.messages_per_second}} messages a second (burst {{sending.burst}}); faster answers `429 rate_limited` with `Retry-After`. The per-key request limit is 600 a minute on the free plan (`RateLimit-*` headers), so 5,000 messages take about 9 minutes.
 - New conversations per sender are budgeted: the sender's `limits` (`new_contacts_per_day`, `new_contacts_per_hour`) show today's numbers; past them a start answers `429 new_contact_limit` with `retry_after`: queue it, do not loop. iMessage lines start no cold conversations; WhatsApp needs a template and Meta's tier caps new contacts a day; SMS needs consent.
-- The same first message to {{sending.abuse.same_text_contacts}} new contacts within an hour throttles a dedicated sender for {{sending.abuse.throttle_hours}} hours (`429 sender_throttled` on starts; replies still go). Personalise first messages; templates and media without a caption do not count. Limits and signals: quickstart section 10.
+- Personalise first messages: the same text to many new contacts reads as spam.
 - Every send still ends `message.sent` or `message.failed`: count those, not the `202`s.
 
 ### Delete a person's data (GDPR)

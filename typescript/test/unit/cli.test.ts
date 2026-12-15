@@ -188,6 +188,7 @@ describe("init without a key", () => {
     expect(out).toContain("1 contact (0 joined), 50 of 50 messages left");
     expect(out).toContain("expire 2026-11-08T00:00:00Z");
     expect(out).toContain("npx @flow-engineer/messaging login");
+    expect(lines.at(-1)).toMatch(/^Next: connect your code .*coding-agents.*test-without-a-phone/);
     expect(out).not.toContain("fct_unitclaim");
     expect(out).not.toContain("fk_test_unitsandbox");
   });
